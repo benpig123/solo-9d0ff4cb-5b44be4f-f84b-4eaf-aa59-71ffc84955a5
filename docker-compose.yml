@@ -9,3 +9,10 @@ services:
     # 可借此直观验证“正文内存占用不随文件大小增长”。
     mem_limit: 512m
     restart: unless-stopped
+    healthcheck:
+      # 镜像基于 python:3.12-slim，不带 curl；用标准库探活 /healthz
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

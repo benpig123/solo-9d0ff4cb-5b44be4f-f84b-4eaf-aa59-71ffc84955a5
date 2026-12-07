@@ -1,0 +1,9 @@
+{
+  "uid": 1001,
+  "gid": 3000,
+  "existing_groups": [3100],
+  "candidate_groups": [3202, 3203, 3204, 3205],
+  "must_read": ["conf/app.yaml"],
+  "must_write": ["data/state.db", "logs/app.log"],
+  "forbidden_write": ["conf/readonly.yaml"]
+}

@@ -1,0 +1,3 @@
+# 运行 tests/ 与 TestClient 所需（生产镜像只装 app/requirements.txt）
+pytest>=8
+httpx>=0.27
